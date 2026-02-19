@@ -1,0 +1,115 @@
+---
+title: "Orchestrate expert sessions with sub-agents"
+sidebarTitle: "Expert sessions"
+description: "A practical workflow for coordinating multiple sub-agents to deliver polished, production-ready outcomes."
+---
+
+Use this playbook when a task is complex enough to benefit from specialized roles instead of a single linear agent loop.
+
+## When to run an expert session
+
+Run an expert session when work has one or more of these properties:
+
+- Multiple independent workstreams (for example: code changes, tests, and docs updates)
+- High quality bar (strict regression prevention, tight review expectations)
+- Time pressure where parallelism is useful
+- Ambiguous requirements that need structured decomposition
+
+## Recommended sub-agent roles
+
+Define clear ownership so each sub-agent can work in parallel with minimal overlap.
+
+1. **Planner**  
+   Clarifies goals, constraints, and acceptance criteria. Produces a task breakdown.
+2. **Implementer(s)**  
+   Build the required changes for each workstream.
+3. **Reviewer**  
+   Checks behavior, edge cases, regressions, and maintainability.
+4. **Verifier**  
+   Runs tests, lint, type checks, and smoke checks. Confirms evidence.
+5. **Closer**  
+   Finalizes release notes, commits, and completion summary.
+
+## Session workflow
+
+### 1) Align on definition of done
+
+Start with explicit success criteria:
+
+- Required behavior changes
+- Non-functional constraints (performance, security, reliability)
+- Required checks and test coverage
+- Delivery constraints (branch, commit style, release notes)
+
+### 2) Split work into parallel tracks
+
+Partition by dependency boundaries:
+
+- Track A: core implementation
+- Track B: tests and fixtures
+- Track C: docs and migration notes
+
+Keep interfaces between tracks explicit so merge risk stays low.
+
+### 3) Execute and synchronize at checkpoints
+
+Use short synchronization points:
+
+- **Checkpoint 1**: interfaces and assumptions validated
+- **Checkpoint 2**: feature-complete code ready for review
+- **Checkpoint 3**: verification complete and release-ready
+
+At each checkpoint, require concrete artifacts (diffs, logs, test output), not status-only updates.
+
+### 4) Run independent review and verification
+
+Do not let the same sub-agent both implement and sign off on critical paths.
+
+- Reviewer focuses on correctness and regression risk
+- Verifier confirms reproducible validation commands and outputs
+
+### 5) Close with explicit completion evidence
+
+Before marking done, confirm:
+
+- All acceptance criteria are satisfied
+- Required checks are green
+- Documentation is updated if behavior changed
+- Final changelog/summary is prepared
+
+## Lightweight operating template
+
+Use this template to kick off an expert session:
+
+```text
+Goal:
+- <what must be delivered>
+
+Constraints:
+- <environment, branch, tooling, security constraints>
+
+Definition of done:
+- <acceptance criteria>
+- <required checks>
+
+Sub-agents:
+- Planner: <name or role>
+- Implementer A: <scope>
+- Implementer B: <scope>
+- Reviewer: <scope>
+- Verifier: <scope>
+- Closer: <scope>
+
+Checkpoints:
+- C1: <artifact requirements>
+- C2: <artifact requirements>
+- C3: <artifact requirements>
+```
+
+## Common failure modes
+
+- **Role blur**: reviewers implementing fixes directly without independent validation
+- **Weak handoffs**: missing assumptions and unclear ownership across tracks
+- **Premature close**: completion declared before verification artifacts are captured
+
+Clear ownership and evidence-based checkpoints are the fastest way to consistently "perfect and finish" complex work.
