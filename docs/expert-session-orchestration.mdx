@@ -6,6 +6,16 @@ description: "A practical workflow for coordinating multiple sub-agents to deliv
 
 Use this playbook when a task is complex enough to benefit from specialized roles instead of a single linear agent loop.
 
+## Quick start checklist
+
+Use this checklist before launching sub-agents:
+
+- [ ] Define one clear goal and non-negotiable constraints
+- [ ] Write measurable acceptance criteria
+- [ ] Assign named roles and ownership boundaries
+- [ ] Define checkpoint artifacts (diffs, logs, test output)
+- [ ] Decide required validation commands before implementation starts
+
 ## When to run an expert session
 
 Run an expert session when work has one or more of these properties:
@@ -105,6 +115,29 @@ Checkpoints:
 - C2: <artifact requirements>
 - C3: <artifact requirements>
 ```
+
+## End-to-end example
+
+Use this as a concrete pattern for "perfect and finish" delivery:
+
+**Goal:** Ship a bugfix and docs update for a failing skill validation edge case.
+
+**Roles and scope**
+
+- **Planner**: defines acceptance criteria and separates work into code, tests, and docs tracks
+- **Implementer A**: fixes parser behavior
+- **Implementer B**: adds regression tests and updates fixtures
+- **Reviewer**: inspects diffs for regressions and edge cases
+- **Verifier**: runs lint and tests, captures command output
+- **Closer**: prepares changelog note, final commit, and completion summary
+
+**Checkpoint artifacts**
+
+- **C1 (design ready)**: short spec for expected parser behavior + test matrix
+- **C2 (implementation ready)**: code/test/docs diffs and reviewer notes
+- **C3 (release ready)**: green validation logs, final summary, and documented user impact
+
+This pattern scales well because each role produces explicit artifacts that make handoffs unambiguous.
 
 ## Common failure modes
 
